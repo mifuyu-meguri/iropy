@@ -97,6 +97,7 @@ def convertToValidAndUniqueFofiName_returnsPath_cli(
         if (len(fofiPath.name) > 255) or (not isLongPathEnabled and len(str(fullPath)) > 259):
             xPrint(f"The final fofiName is too long: {fofiPath.name}", BOLD + RED)
             fofiName = xInput("Enter new fofiName (without extensions): ", BOLD + RED, BOLD + GREEN)
+            fofiName, _ = _splitFofiNameAndSuffixes(fofiName)
             fofiName = fofiName + suffixes
             continue
 
@@ -114,7 +115,7 @@ def _buildFinalPath(
     illegalFofiSuffix: str,
     isLongPathEnabled: bool,
     ignorePath: str | Path | None = None,
-) -> Path | None:
+) -> Path:
     return convertToValidAndUniqueFofiName_returnsPath_cli(
         fofiParentPath=fofiParentPath,
         fofiName=fofiName,
@@ -146,9 +147,9 @@ def rename_cli(
 ) -> tuple[Path | None, str]:
     """
     Returns:
+        (initialPath | finalPath, "Success")
         (None, "Source doesn't exist.")
         (None, "Failure due to some exception.")
-        (initialPath, "Success")
     """
     fofiParentPath = Path(fofiParentPath)
     initialPath = fofiParentPath / initialName
@@ -243,6 +244,13 @@ def copy_cli(
     illegalFofiSuffix: str = "_",
     isLongPathEnabled: bool = False,
 ) -> tuple[Path | None, str]:
+    """
+    Returns:
+        (finalPath, "Success")
+        (None, "Source doesn't exist.")
+        (None, "Destination's parent folder doesn't exist")
+        (None, "Failure due to some exception.")
+    """
     initialFofiParentPath = Path(initialFofiParentPath)
     finalFofiParentPath = Path(finalFofiParentPath)
     initialPath = initialFofiParentPath / initialName

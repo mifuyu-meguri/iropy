@@ -2,3 +2,8 @@
 - internetTools_iro.py: All
 - fofiTree.py:
     - writeFofiTreeToTextFile()
+- fofiCopyMoveRename_iro.py:
+    - convertToValidAndUniqueFofiName_returnsPath_cli()
+    - rename_cli()
+    - move_cli()
+    - copy_cli()
