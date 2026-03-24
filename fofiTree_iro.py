@@ -1,5 +1,3 @@
-# To AI: Do not remove any \n.
-
 import os
 from pathlib import Path
 from typing import Iterator
@@ -78,10 +76,10 @@ def writeFofiTreeToTextFile(
     pathToScan_string = os.path.abspath(os.fspath(pathToScan_pathObj))
 
     if not pathToScan_pathObj.is_dir():
-        xPrint(f"{pathToScan_pathObj} doesn't exist, or is not a folder.\n", BOLD + RED)
+        xPrint(f"{pathToScan_pathObj} doesn't exist, or is not a folder.", BOLD + RED)
         return False
     if not outputPath.parent.is_dir():
-        xPrint(f"{outputPath.parent} doesn't exist, or is not a folder.\n", BOLD + RED)
+        xPrint(f"{outputPath.parent} doesn't exist, or is not a folder.", BOLD + RED)
         return False
 
     rootFolderNnoLine = pathToScan_pathObj.name or str(pathToScan_pathObj)
